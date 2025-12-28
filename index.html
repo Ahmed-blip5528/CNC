@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>CNC 10221 – Online Orders</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body { font-family: Arial, sans-serif; background:#000; color:#fff; min-height:100vh; }
+
+    .header { position: fixed; top:0; left:0; width:100%; background:#c40000; color:white; padding:15px 25px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 10px rgba(0,0,0,0.4); z-index:1000; }
+    .header .title { font-size:20px; font-weight:bold; }
+    .header a { color:white; text-decoration:none; font-size:16px; }
+
+    .container { margin-top:100px; display:flex; justify-content:center; padding:20px; }
+    form { background:#111; width:100%; max-width:420px; padding:25px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.5); display:block; }
+    form h2 { text-align:center; margin-bottom:20px; color:#ff2a2a; }
+    label { display:block; margin-top:12px; margin-bottom:5px; font-size:14px; }
+    input, textarea, button { width:100%; padding:12px; border-radius:8px; border:1px solid #333; font-size:15px; background:#000; color:white; }
+    textarea { resize:vertical; min-height:120px; }
+    input:focus, textarea:focus { border-color:#c40000; outline:none; }
+    button { background:#c40000; color:white; font-weight:bold; cursor:pointer; margin-top:15px; }
+    button:hover { background:#8b0000; }
+    .note { margin-top:15px; font-size:13px; color:#aaa; text-align:center; }
+
+    .file-name { margin-top:10px; font-size:14px; color:#ff2a2a; text-align:center; }
+
+    .success-message { display:none; text-align:center; padding:20px; }
+    .success-message h1 { font-size:28px; color:#ff2a2a; margin-bottom:15px; }
+    .success-message p { font-size:18px; color:#ccc; margin-bottom:25px; }
+    .success-message a { text-decoration:none; color:#fff; background:#c40000; padding:12px 25px; border-radius:8px; font-weight:bold; transition:background 0.3s; }
+    .success-message a:hover { background:#8b0000; }
+
+    @media(max-width:480px) { .container { padding:10px; } form { padding:15px; } }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="title">RECRAFT</div>
+    <div>
+      📞 <a href="tel:+201276608228">+20 127 660 8228</a> &nbsp; | &nbsp;
+      💬 <a href="https://wa.me/201276608228" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <form id="cncForm">
+      <h2>CNC order</h2>
+
+      <label for="name">Your name</label>
+      <input type="text" name="name" id="name" placeholder="put your name" required />
+
+      <label for="email">email</label>
+      <input type="email" name="email" id="email" placeholder="example@mail.com" required />
+
+      <label for="message">properties of order</label>
+      <textarea name="message" id="message" placeholder="material, size,..........." required></textarea>
+
+      <label for="attachment">upload file</label>
+      <input type="file" name="attachment" id="attachment" accept=".dxf,.stl,.gcode,.svg,.png,.jpg,.jpeg" required />
+      <div class="file-name" id="fileName"></div>
+
+      <button type="submit">submit</button>
+
+      <div class="note">
+        folder type: DXF, STL, G-code, SVG, PNG, JPG<br />
+        we will contact with you.
+      </div>
+    </form>
+
+    <div class="success-message" id="successMessage">
+      <h1>✅ your order success</h1>
+      <p>thank you, we will contact with you soon</p>
+      <a href="#" onclick="backToForm()">back to the order page</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('cncForm');
+    const success = document.getElementById('successMessage');
+    const attachment = document.getElementById('attachment');
+    const fileName = document.getElementById('fileName');
+
+    attachment.addEventListener('change', function() {
+      if (this.files.length > 0) {
+        fileName.textContent = `the chosen file: ${this.files[0].name}`;
+      } else {
+        fileName.textContent = '';
+      }
+    });
+
+   
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      form.style.display = 'none';
+      success.style.display = 'block';
+    });
+
+    function backToForm(){
+      success.style.display = 'none';
+      form.style.display = 'block';
+      form.reset();
+      fileName.textContent = '';
+    }
+  </script>
+
+</body>
+</html>
